@@ -9,8 +9,10 @@
 {{- $page := .page -}}
 
 {{- $linkTarget := $entry.linkTarget -}}
+{{- /* Only arXiv papers or a manual cover can produce an image; skip the cover box otherwise. */ -}}
+{{- $hasCover := or $entry.cover $entry.arxiv -}}
 
-<article class="publication-entry">
+<article class="publication-entry{{ if not $hasCover }} publication-entry--nocover{{ end }}">
   {{- if $linkTarget -}}
   <a href="{{ $linkTarget }}" class="publication-entry__link" target="_blank" rel="noopener" aria-label="{{ $entry.title }}">
   {{- else -}}
@@ -24,6 +26,7 @@
 
     {{- /* Bottom row: cover + info */ -}}
     <div class="pub-bottom-row">
+      {{- if $hasCover }}
       <div class="pub-cover"
            data-citekey="{{ $entry.citekey }}"
            data-doi="{{ with $entry.doi }}{{ . }}{{ end }}"
@@ -40,6 +43,7 @@
           </svg>
         </span>
       </div>
+      {{- end }}
 
       <div class="pub-info">
         <p class="pub-authors"

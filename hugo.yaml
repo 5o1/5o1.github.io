@@ -1,5 +1,5 @@
 baseURL: "https://5o1.github.io/"
-title: Funclogic
+title: Yuyang Li
 paginate: 5
 theme: PaperMod
 
@@ -61,12 +61,12 @@ minify:
 params:
   mainSections: ["none"]
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: Funclogic
-  description: "This is a tiny blog."
-  keywords: [Blog, Portfolio, PaperMod]
-  author: Me
+  title: Yuyang Li
+  description: "Yuyang Li (李雨阳): Mixture-of-Experts, MRI reconstruction, and dexterous manipulation."
+  keywords: [Yuyang Li, 李雨阳, Mixture-of-Experts, MRI reconstruction, dexterous manipulation, embodied AI]
+  author: Yuyang Li
+  publicationSelfNames: ["Yuyang Li"]
   # author: ["Me", "You"] # multiple authors
-  images: ["<link or path of image for opengraph, twitter-cards>"]
   DateFormat: "January 2, 2006"
   defaultTheme: light # dark, light
   disableThemeToggle: True
@@ -97,7 +97,7 @@ params:
     safari_pinned_tab: "/safari-pinned-tab.svg"
 
   label:
-    text: "Funclogic"
+    text: "Yuyang Li"
     icon: /apple-touch-icon.png
     iconHeight: 53
 
@@ -129,13 +129,6 @@ params:
   #   - name: github
   #     url: "https://github.com/"
 
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
 
   cover:
     hidden: true # hide everywhere but not in structured data

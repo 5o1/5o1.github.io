@@ -2,18 +2,17 @@
 title: "Curriculum Vitae"
 date: 2026-05-10
 draft: false
-description: "Curriculum Vitae of 5o1"
+description: "Yuyang Li (李雨阳): research intern at ScaleLab, Shanghai Jiao Tong University; M.S. in Biomedical Engineering, ShanghaiTech University."
 
 # weight: 1
 # aliases: ["/first"]
 tags: ["first"]
-author: "Me"
+author: "Yuyang Li"
 # author: ["Me", "You"] # multiple authors
 showToc: true
 TocOpen: false
 hidemeta: false
 comments: false
-canonicalURL: "https://canonical.url/to/page"
 disableHLJS: true # to disable highlightjs
 disableShare: false
 hideSummary: false
@@ -24,25 +23,46 @@ ShowPostNavLinks: true
 ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
-cover:
-    image: "<image path/url>" # image path/url
-    alt: "<alt text>" # alt text
-    caption: "<text>" # display caption under cover
-    relative: false # when using page bundles set this to true
-    hidden: true # only hide on current single page
 ---
 
-I am Yuyang Li (李雨阳 in Chinese), a Master's student at ShanghaiTech University, where I work under the supervision of [Prof. Peng Hu](https://bme.shanghaitech.edu.cn/bme_en/2021/0205/c8252a686960/page.htm). I received my B.E. in Computer Science from Dalian Neusoft University of Information in Jul. 2023.
+I am Yuyang Li (李雨阳 in Chinese), a research intern in [Prof. Yao Mu](https://yaomarkmu.github.io/)'s group (ScaleLab) at Shanghai Jiao Tong University, working on embodied intelligence. I received my M.S. in Biomedical Engineering from ShanghaiTech University in Jul. 2026, supervised by [Prof. Peng Hu](https://bme.shanghaitech.edu.cn/bme_en/2021/0205/c8252a686960/page.htm), and my B.E. in Computer Science from Dalian Neusoft University of Information in Jul. 2023.
+
+My M.S. research studied how a model should allocate its capacity across heterogeneous training data, which led me to Mixture-of-Experts for MRI reconstruction. At ScaleLab I work on dexterous manipulation, building simulation assets and real-robot data pipelines for a hand that operates small articulated devices.
 
 {{< cvside kind="name" >}}Yuyang Li{{< /cvside >}}
 {{< cvside kind="photo" >}}life_photo.png{{< /cvside >}}
-{{< cvside kind="contact" name="Email" icon="email" url="mailto:liyuyang@shanghaitech.edu.cn" >}}{{< /cvside >}}
+{{< cvside kind="contact" name="Email" icon="email" url="mailto:assanekowww@gmail.com" >}}{{< /cvside >}}
 {{< cvside kind="contact" name="LinkedIn" icon="linkedin" url="https://www.linkedin.com/in/yuyang-li-04198939b/" >}}{{< /cvside >}}
 {{< cvside kind="contact" name="GitHub" icon="github" url="https://github.com/5o1" >}}{{< /cvside >}}
 
 ---
 
 
+
+## Research Publications
+
+### Conference Proceedings
+
+{{< publications bib="conference.bib" defaultCover="/images/paper-placeholder.svg" >}}
+
+### Challenge Paper
+
+{{< publications bib="challenge.bib" defaultCover="/images/paper-placeholder.svg" >}}
+
+Team *hulab-dl*, CMRxRecon2025 (MICCAI 2025): **6th of 10** in Regular Task 1 (multi-center generalization) and **7th of 10** in Regular Task 2 (multi-disease). ([final results](https://www.synapse.org/Synapse:syn59814210/wiki/634966))
+
+## Selected Projects
+
+**Dexterous manipulation (2026 – present)** — A robot hand operating a physical gamepad: contact-rich manipulation of a small articulated device, where every button and stick reading gives exact, real-time feedback on what the fingers did.
+
+* [**xbox_gamepad_physics**](https://github.com/5o1/xbox_gamepad_physics) — A physically simulated Xbox One S gamepad for RoboTwin/SAPIEN and MuJoCo (Isaac Lab preview): 20 actuated controls, 21 input channels, and SDF collision meshes.
+* [**gamepad_vla**](https://github.com/5o1/gamepad_vla) — Data collection and control on a real workcell (dual arms with LinkerHand G20 hands): glove and master-arm teleoperation, a calibrated camera twin, simulated and real backends, and LeRobot export.
+* [**resnake_gym**](https://github.com/5o1/resnake_gym) — An RL environment whose action space is a standardized gamepad report with explicit latency and frame drops, so that a game policy and a hand controller share one interface.
+
+**MRI reconstruction & Mixture-of-Experts (M.S. research)**
+
+* [**Moero**](https://github.com/5o1/Moero) — Mixture-of-Experts inside a deep unrolled VarNet for multi-contrast MRI reconstruction; code for our STACOM 2025 challenge paper.
+* [**TorchExtraContext**](https://github.com/5o1/TorchExtraContext) — Lets nested PyTorch modules register auxiliary losses and metrics (e.g. MoE routing losses) without changing `forward()` signatures.
 
 ## Education
 
@@ -56,17 +76,8 @@ I am Yuyang Li (李雨阳 in Chinese), a Master's student at ShanghaiTech Univer
 
 ## Work Experiences
 
+* **2026.08 – Present** | **Research Intern**, [Prof. Yao Mu](https://yaomarkmu.github.io/)'s group (ScaleLab), Shanghai Jiao Tong University.
 * **Summer 2024** | **Teaching Assistant of Advanced Biomedical Engineering Innovation Practice**, ShanghaiTech University.
-
-## Research Publications
-
-### Conference Proceedings
-
-{{< publications bib="conference.bib" defaultCover="/images/paper-placeholder.svg" >}}
-
-### Challenge Paper
-
-{{< publications bib="challenge.bib" defaultCover="/images/paper-placeholder.svg" >}}
 
 ## Skills
 
@@ -74,13 +85,9 @@ I am Yuyang Li (李雨阳 in Chinese), a Master's student at ShanghaiTech Univer
 * **Deep Learning:** PyTorch, PyTorch Lightning.
 * **Sci-Computing:** BART, SigPy, Pandas, NumPy, SciPy.
 * **Tools:** Linux, Git, Docker, LaTeX.
-* **You may be interested in:**
-  * Agent Experience:
-    * Copilot, Claude Code;
-    * Using AI chatbots (Gemini, GPT) for assisted research, writing, and coding;
-    * [This site](/) was built with Hugo + Vibe Coding + myself;
-    * My Openclaw partner publishes its creations on [this GitHub account](https://github.com/metavor-art).
-* **Languages:** Mandarin Chinese (Native), English (CET-4: 478, CET-6: 423).
+* **Robotics & simulation:** ROS 2, MuJoCo, SAPIEN / RoboTwin, Isaac Lab, LeRobot.
+* **AI-assisted engineering:** Claude Code, Codex, Copilot; designing and supervising multi-agent coding workflows ([DraTamer](https://github.com/5o1/DraTamer)).
+* **Languages:** Mandarin Chinese (Native), English (CET-4: 478, CET-6: 421).
 
 ## Miscellaneous Experience
 

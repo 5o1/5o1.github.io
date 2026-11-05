@@ -1,0 +1,78 @@
+/* Visual polish, loaded last (css/extended/* is concatenated alphabetically).
+   1. One corner radius for every rectangle; circles only for round icons.
+   2. Flat surfaces: 1px borders instead of drop shadows.
+   3. Desktop CV page: centre sidebar + content as one block and align the
+      header with it. */
+
+:root {
+  --radius: 4px;
+  /* Half of (sidebar + gap): shifting the content by this much centres the
+     sidebar + content block. Clamped so narrow desktops never overflow. */
+  --cv-shift: clamp(0px, calc((100vw - 800px) / 2), calc((var(--cv-sidebar-width, 248px) + var(--gap)) / 2));
+}
+
+/* 1. Corners ------------------------------------------------------------ */
+.cv-avatar,
+.code-block,
+.pub-cover,
+body[data-list-view="cards"] .post-entry.cover-side .entry-cover,
+.post-single .entry-cover,
+.list-view-toolbar-actions {
+  border-radius: var(--radius);
+}
+
+@media (max-width: 720px) {
+  .code-block {
+    border-radius: var(--radius);
+  }
+}
+
+.code-block__copy {
+  border-radius: 2px;
+}
+
+.list-view-toolbar-actions {
+  border-width: 1px;
+}
+
+/* 2. Flat surfaces -------------------------------------------------------- */
+.cv-panel,
+.cv-layout--mobile .cv-mobile-profile .cv-profile-panel,
+.code-block {
+  box-shadow: none;
+}
+
+a.publication-entry__link:hover,
+a.publication-entry__link:focus-visible {
+  box-shadow: none;
+}
+
+/* Cards without a cover image: let the text use the full width. */
+.publication-entry--nocover .pub-bottom-row {
+  gap: 0;
+}
+
+/* 3. Desktop CV alignment --------------------------------------------------- */
+html[data-app-mode="desktop"] body:has(.cv-layout) .main {
+  left: var(--cv-shift);
+}
+
+html[data-app-mode="desktop"] .cv-sidebar {
+  left: max(1rem, calc((100vw - (var(--main-width) + var(--gap) * 2)) / 2 - var(--cv-sidebar-width, 248px) - var(--gap) + var(--cv-shift)));
+}
+
+html[data-app-mode="desktop"] body:has(.cv-layout) .nav {
+  max-width: calc(var(--cv-sidebar-width, 248px) + var(--main-width) + var(--gap) * 5);
+}
+
+/* The theme's list-view.css can be concatenated after this file, so these
+   overrides carry one extra level of specificity. */
+body .list-view-toolbar-actions {
+  border-radius: var(--radius);
+  border-width: 1px;
+}
+
+/* Breathing room between a publication list and a note that follows it. */
+.publications-list + p {
+  margin-top: 0.9rem;
+}

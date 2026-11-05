@@ -2,15 +2,14 @@
 title: "个人简历"
 date: 2026-05-10
 draft: false
-description: "5o1 的个人简历"
+description: "李雨阳（Yuyang Li）：上海交通大学 ScaleLab 研究实习生；上海科技大学生物医学工程硕士。"
 
 tags: ["first"]
-author: "Me"
+author: "Yuyang Li"
 showToc: true
 TocOpen: false
 hidemeta: false
 comments: false
-canonicalURL: "https://canonical.url/to/page"
 disableHLJS: true
 disableShare: false
 hideSummary: false
@@ -21,23 +20,44 @@ ShowPostNavLinks: true
 ShowWordCount: true
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
-cover:
-    image: "<image path/url>"
-    alt: "<alt text>"
-    caption: "<text>"
-    relative: false
-    hidden: true
 ---
 
-我是李雨阳，目前是上海科技大学硕士研究生，师从 [胡鹏教授](https://bme.shanghaitech.edu.cn/bme_en/2021/0205/c8252a686960/page.htm)。我于 2023 年 7 月获大连东软信息学院计算机科学与技术学士学位。
+我是李雨阳，2026 年 8 月起在上海交通大学[穆尧老师](https://yaomarkmu.github.io/)课题组（ScaleLab）做具身智能方向的研究实习。我于 2026 年 7 月获上海科技大学生物医学工程硕士学位，师从 [胡鹏教授](https://bme.shanghaitech.edu.cn/bme_en/2021/0205/c8252a686960/page.htm)；2023 年 7 月获大连东软信息学院计算机科学与技术学士学位。
+
+硕士期间，我研究模型在高度异构的训练数据上应如何分配容量，并由此用混合专家模型（MoE）做 MRI 重建。在 ScaleLab，我做灵巧操作，为操作小型铰接设备的灵巧手搭建仿真资产和真机数据链路。
 
 ---
 
 {{< cvside kind="name" >}}Yuyang Li{{< /cvside >}}
 {{< cvside kind="photo" >}}life_photo.png{{< /cvside >}}
-{{< cvside kind="contact" name="Email" icon="email" url="mailto:liyuyang@shanghaitech.edu.cn" >}}{{< /cvside >}}
+{{< cvside kind="contact" name="Email" icon="email" url="mailto:assanekowww@gmail.com" >}}{{< /cvside >}}
 {{< cvside kind="contact" name="LinkedIn" icon="linkedin" url="https://www.linkedin.com/in/yuyang-li-04198939b/" >}}{{< /cvside >}}
 {{< cvside kind="contact" name="GitHub" icon="github" url="https://github.com/5o1" >}}{{< /cvside >}}
+
+## 科研发表
+
+### 会议论文
+
+{{< publications bib="conference.bib" defaultCover="/images/paper-placeholder.svg" >}}
+
+### 挑战赛论文
+
+{{< publications bib="challenge.bib" defaultCover="/images/paper-placeholder.svg" >}}
+
+队名 *hulab-dl*，CMRxRecon2025（MICCAI 2025）：常规任务 1（多中心泛化）**第 6 名 / 10 队**，常规任务 2（多病种）**第 7 名 / 10 队**。（[最终结果](https://www.synapse.org/Synapse:syn59814210/wiki/634966)）
+
+## 项目精选
+
+**灵巧操作（2026 至今）**：让机器人灵巧手操作实体游戏手柄。这是对小型铰接物体的接触密集型操作，每个按键和摇杆的读数都能精确、实时地反馈手指做了什么。
+
+* [**xbox_gamepad_physics**](https://github.com/5o1/xbox_gamepad_physics)：可物理仿真的 Xbox One S 手柄，支持 RoboTwin/SAPIEN 与 MuJoCo（Isaac Lab 预览），含 20 个可动控件、21 路输入信号和 SDF 碰撞网格。
+* [**gamepad_vla**](https://github.com/5o1/gamepad_vla)：在真实工作站（双臂 + LinkerHand G20 灵巧手）上的数据采集与控制平台，包括手套与主臂遥操作、已标定的相机孪生、仿真与实机后端，以及 LeRobot 格式导出。
+* [**resnake_gym**](https://github.com/5o1/resnake_gym)：以标准化手柄报告为动作空间、显式模拟延迟与丢帧的强化学习环境，使游戏策略与灵巧手控制器共用同一接口。
+
+**MRI 重建与混合专家模型（硕士课题）**
+
+* [**Moero**](https://github.com/5o1/Moero)：在深度展开 VarNet 中引入混合专家，用于多对比度 MRI 重建；STACOM 2025 挑战赛论文的代码。
+* [**TorchExtraContext**](https://github.com/5o1/TorchExtraContext)：让嵌套的 PyTorch 模块登记辅助损失与指标（如 MoE 路由损失），无需改动 `forward()` 的返回签名。
 
 ## 教育经历
 
@@ -52,17 +72,8 @@ cover:
 
 ## 工作经历
 
+* **2026.08 – 至今** | **研究实习生**，上海交通大学[穆尧老师](https://yaomarkmu.github.io/)课题组（ScaleLab）。
 * **2024 年夏季** | **高级生物医学工程创新实践课程助教**，上海科技大学。
-
-## 科研发表
-
-### 会议论文
-
-{{< publications bib="conference.bib" defaultCover="/images/paper-placeholder.svg" >}}
-
-### 挑战赛论文
-
-{{< publications bib="challenge.bib" defaultCover="/images/paper-placeholder.svg" >}}
 
 ## 技能
 
@@ -70,12 +81,8 @@ cover:
 * **深度学习:** PyTorch, PyTorch Lightning.
 * **科学计算:** BART, SigPy, Pandas, NumPy, SciPy.
 * **工具:** Linux, Git, Docker, LaTeX.
-* **您可能关心的:**
-  * Agent Experience:
-    * Copilot, Claude Code;
-    * 使用 AI 聊天机器人（Gemini、GPT）辅助 Research 、 Writing 和 Coding ；
-    * 使用了 Hugo + Vibe Coding + 我自己 制作了[本站](/)；
-    * 我的 Openclaw 伙伴在[这个 GitHub 账号](https://github.com/metavor-art)发布它的创作。
+* **机器人与仿真:** ROS 2, MuJoCo, SAPIEN / RoboTwin, Isaac Lab, LeRobot.
+* **AI 辅助工程:** Claude Code、Codex、Copilot；设计并监督多智能体编程工作流（[DraTamer](https://github.com/5o1/DraTamer)）。
 * **语言:** 英语（CET-4: 478, CET-6: 421）。
 
 ## 其他经历
