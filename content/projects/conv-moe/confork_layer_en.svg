@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="510" viewBox="0 0 760 510" role="img" aria-label="Structure of a Confork layer">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5361"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b5483b"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", "Noto Sans", sans-serif; fill: #1f2328; }
+    .t { font-size: 14px; }
+    .s { font-size: 12px; fill: #57606a; }
+    .b { font-weight: 600; }
+    .m { font-family: "Times New Roman", "STIX Two Text", serif; font-style: italic; }
+    .line { stroke: #4a5361; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect width="760" height="510" fill="#ffffff"/>
+
+  <!-- input -->
+  <rect x="10" y="200" width="72" height="60" rx="6" fill="#f3f4f6" stroke="#8a94a3"/>
+  <text x="46" y="225" class="t" text-anchor="middle">Input <tspan class="m">x</tspan></text>
+  <text x="46" y="246" class="s" text-anchor="middle"><tspan class="m">C</tspan><tspan dy="3" font-size="9">in</tspan><tspan dy="-3">×</tspan><tspan class="m">H</tspan>×<tspan class="m">W</tspan></text>
+
+  <!-- base conv -->
+  <rect x="120" y="30" width="180" height="54" rx="6" fill="#eceff3" stroke="#8a94a3"/>
+  <text x="210" y="53" class="t" text-anchor="middle">Base conv <tspan class="m">W</tspan></text>
+  <text x="210" y="73" class="s" text-anchor="middle"><tspan class="m">k</tspan>×<tspan class="m">k</tspan>, <tspan class="m">C</tspan><tspan dy="3" font-size="9">in</tspan><tspan dy="-3"> → </tspan><tspan class="m">C</tspan><tspan dy="3" font-size="9">out</tspan></text>
+  <text x="210" y="103" class="s" text-anchor="middle">absent in the “replace” setting</text>
+  <path class="line" d="M46,200 V57 H118" marker-end="url(#arr)"/>
+  <path class="line" d="M300,57 H650 V216" marker-end="url(#arr)"/>
+
+  <!-- shared projection A -->
+  <rect x="120" y="200" width="130" height="60" rx="6" fill="#dbe9f7" stroke="#5b8fc9"/>
+  <text x="185" y="225" class="t" text-anchor="middle">Projection <tspan class="m">A</tspan></text>
+  <text x="185" y="246" class="s" text-anchor="middle">1×1, <tspan class="m">C</tspan><tspan dy="3" font-size="9">in</tspan><tspan dy="-3"> → </tspan><tspan class="m">r</tspan>, shared</text>
+  <path class="line" d="M82,230 H118" marker-end="url(#arr)"/>
+  <path class="line" d="M250,230 H285"/>
+  <text x="267" y="222" class="t m" text-anchor="middle">u</text>
+
+  <!-- to experts and to router -->
+  <path class="line" d="M285,230 H303" marker-end="url(#arr)"/>
+  <path class="line" d="M285,230 V417 H303" marker-end="url(#arr)"/>
+  <path d="M277,318 L293,310 M277,325 L293,317" stroke="#4a5361" stroke-width="1.6"/>
+  <text x="271" y="324" class="s" text-anchor="end">stop-gradient</text>
+
+  <!-- experts -->
+  <rect x="305" y="122" width="230" height="218" rx="10" fill="#fff8e6" stroke="#e0b84d" stroke-dasharray="6 4"/>
+  <text x="420" y="144" class="t b" text-anchor="middle"><tspan class="m">E</tspan> low-rank experts</text>
+  <text x="420" y="162" class="s" text-anchor="middle">each position runs only <tspan class="m">K</tspan> of them</text>
+
+  <rect x="316" y="185" width="10" height="10" fill="#f4b183"/>
+  <text x="331" y="194" style="font-size:12px">Expert 1</text>
+  <rect x="380" y="174" width="58" height="32" rx="5" fill="#ffe9b3" stroke="#e0b84d"/>
+  <text x="409" y="195" class="t" text-anchor="middle"><tspan class="m">C</tspan><tspan dy="3" font-size="10">1</tspan></text>
+  <path class="line" d="M438,190 H458" marker-end="url(#arr)"/>
+  <rect x="460" y="174" width="58" height="32" rx="5" fill="#ffe9b3" stroke="#e0b84d"/>
+  <text x="489" y="195" class="t" text-anchor="middle"><tspan class="m">B</tspan><tspan dy="3" font-size="10">1</tspan></text>
+
+  <rect x="316" y="227" width="10" height="10" fill="#9dc3e6"/>
+  <text x="331" y="236" style="font-size:12px">Expert 2</text>
+  <rect x="380" y="216" width="58" height="32" rx="5" fill="#ffe9b3" stroke="#e0b84d"/>
+  <text x="409" y="237" class="t" text-anchor="middle"><tspan class="m">C</tspan><tspan dy="3" font-size="10">2</tspan></text>
+  <path class="line" d="M438,232 H458" marker-end="url(#arr)"/>
+  <rect x="460" y="216" width="58" height="32" rx="5" fill="#ffe9b3" stroke="#e0b84d"/>
+  <text x="489" y="237" class="t" text-anchor="middle"><tspan class="m">B</tspan><tspan dy="3" font-size="10">2</tspan></text>
+
+  <text x="449" y="268" class="t" text-anchor="middle">⋮</text>
+
+  <rect x="316" y="293" width="10" height="10" fill="#a9d18e"/>
+  <text x="331" y="302" style="font-size:12px">Expert <tspan class="m">E</tspan></text>
+  <rect x="380" y="282" width="58" height="32" rx="5" fill="#ffe9b3" stroke="#e0b84d"/>
+  <text x="409" y="303" class="t" text-anchor="middle"><tspan class="m">C</tspan><tspan dy="3" font-size="10" class="m">E</tspan></text>
+  <path class="line" d="M438,298 H458" marker-end="url(#arr)"/>
+  <rect x="460" y="282" width="58" height="32" rx="5" fill="#ffe9b3" stroke="#e0b84d"/>
+  <text x="489" y="303" class="t" text-anchor="middle"><tspan class="m">B</tspan><tspan dy="3" font-size="10" class="m">E</tspan></text>
+
+  <text x="420" y="332" class="s" text-anchor="middle"><tspan class="m">C</tspan><tspan dy="3" font-size="9" class="m">e</tspan><tspan dy="-3">: </tspan><tspan class="m">k</tspan>×<tspan class="m">k</tspan>, <tspan class="m">r</tspan> → <tspan class="m">r</tspan>;  <tspan class="m">B</tspan><tspan dy="3" font-size="9" class="m">e</tspan><tspan dy="-3">: 1×1, </tspan><tspan class="m">r</tspan> → <tspan class="m">C</tspan><tspan dy="3" font-size="9">out</tspan></text>
+
+  <!-- router -->
+  <rect x="305" y="372" width="230" height="92" rx="10" fill="#fdecea" stroke="#d9776b"/>
+  <text x="420" y="392" class="t b" text-anchor="middle">Router</text>
+  <rect x="314" y="402" width="70" height="32" rx="5" fill="#ffffff" stroke="#d9776b"/>
+  <text x="349" y="423" class="s" text-anchor="middle" style="fill:#1f2328">Conv</text>
+  <path class="line" d="M384,418 H396" marker-end="url(#arr)"/>
+  <rect x="398" y="402" width="62" height="32" rx="5" fill="#ffffff" stroke="#d9776b"/>
+  <text x="429" y="423" class="s" text-anchor="middle" style="fill:#1f2328">softmax</text>
+  <path class="line" d="M460,418 H472" marker-end="url(#arr)"/>
+  <rect x="474" y="402" width="52" height="32" rx="5" fill="#ffffff" stroke="#d9776b"/>
+  <text x="500" y="423" class="s" text-anchor="middle" style="fill:#1f2328">top-<tspan class="m">K</tspan></text>
+  <text x="420" y="454" class="s" text-anchor="middle">one choice per output position</text>
+
+  <!-- per-position routing map -->
+  <path class="line" d="M526,418 H543" marker-end="url(#arr)"/>
+  <g stroke="#ffffff" stroke-width="1">
+    <rect x="545" y="382" width="18" height="18" fill="#f4b183"/><rect x="563" y="382" width="18" height="18" fill="#f4b183"/><rect x="581" y="382" width="18" height="18" fill="#9dc3e6"/><rect x="599" y="382" width="18" height="18" fill="#9dc3e6"/><rect x="617" y="382" width="18" height="18" fill="#9dc3e6"/>
+    <rect x="545" y="400" width="18" height="18" fill="#f4b183"/><rect x="563" y="400" width="18" height="18" fill="#ffd966"/><rect x="581" y="400" width="18" height="18" fill="#9dc3e6"/><rect x="599" y="400" width="18" height="18" fill="#a9d18e"/><rect x="617" y="400" width="18" height="18" fill="#9dc3e6"/>
+    <rect x="545" y="418" width="18" height="18" fill="#a9d18e"/><rect x="563" y="418" width="18" height="18" fill="#a9d18e"/><rect x="581" y="418" width="18" height="18" fill="#ffd966"/><rect x="599" y="418" width="18" height="18" fill="#a9d18e"/><rect x="617" y="418" width="18" height="18" fill="#f4b183"/>
+    <rect x="545" y="436" width="18" height="18" fill="#a9d18e"/><rect x="563" y="436" width="18" height="18" fill="#a9d18e"/><rect x="581" y="436" width="18" height="18" fill="#f4b183"/><rect x="599" y="436" width="18" height="18" fill="#f4b183"/><rect x="617" y="436" width="18" height="18" fill="#ffd966"/>
+  </g>
+  <text x="590" y="474" class="s" text-anchor="middle">experts and gates per position</text>
+
+  <!-- combine -->
+  <path class="line" d="M535,230 H572" marker-end="url(#arr)"/>
+  <path class="line" d="M590,380 V249" marker-end="url(#arr)"/>
+  <text x="598" y="320" class="s">gates <tspan class="m">g</tspan></text>
+  <circle cx="590" cy="230" r="16" fill="#ffffff" stroke="#4a5361" stroke-width="1.6"/>
+  <text x="590" y="236" class="t" text-anchor="middle">Σ</text>
+  <text x="590" y="200" class="s" text-anchor="middle">weighted sum</text>
+  <path class="line" d="M606,230 H636" marker-end="url(#arr)"/>
+  <circle cx="650" cy="230" r="13" fill="#ffffff" stroke="#4a5361" stroke-width="1.6"/>
+  <path d="M643,230 H657 M650,223 V237" stroke="#4a5361" stroke-width="1.6"/>
+  <path class="line" d="M663,230 H673" marker-end="url(#arr)"/>
+
+  <!-- output -->
+  <rect x="675" y="200" width="78" height="60" rx="6" fill="#f3f4f6" stroke="#8a94a3"/>
+  <text x="714" y="225" class="t" text-anchor="middle">Output <tspan class="m">y</tspan></text>
+  <text x="714" y="246" class="s" text-anchor="middle"><tspan class="m">C</tspan><tspan dy="3" font-size="9">out</tspan><tspan dy="-3">×</tspan><tspan class="m">H′</tspan>×<tspan class="m">W′</tspan></text>
+
+  <!-- backward note -->
+  <path d="M420,482 V467" stroke="#b5483b" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-red)"/>
+  <text x="420" y="500" class="s" text-anchor="middle" style="fill:#b5483b">The backward pass injects the gradients of the balance loss, tail-sparsity loss and z-loss into the routing scores</text>
+</svg>

@@ -1,0 +1,49 @@
+{{- /* Overrides the vendored theme's extend_footer.html. List view toggle: Cards by default;
+       the choice is stored only when the visitor clicks a button, so a first visit leaves no
+       record. layouts/list.html sets the initial body attribute before the entries render. */ -}}
+<script>
+	(function () {
+		var toolbar = document.querySelector('[data-list-view-toolbar]');
+		if (!toolbar) return;
+
+		var body = document.body;
+		var buttons = Array.prototype.slice.call(toolbar.querySelectorAll('[data-list-view-mode]'));
+		var storageKey = 'paperModListView';
+		var defaultMode = 'cards';
+
+		function readStoredMode() {
+			try {
+				return window.localStorage.getItem(storageKey) === 'details' ? 'details' : defaultMode;
+			} catch (error) {
+				return defaultMode;
+			}
+		}
+
+		function writeStoredMode(mode) {
+			try {
+				window.localStorage.setItem(storageKey, mode);
+			} catch (error) {
+				// Ignore storage errors.
+			}
+		}
+
+		function applyMode(mode) {
+			var nextMode = mode === 'details' ? 'details' : defaultMode;
+			body.setAttribute('data-list-view', nextMode);
+			buttons.forEach(function (button) {
+				var isActive = button.getAttribute('data-list-view-mode') === nextMode;
+				button.classList.toggle('active', isActive);
+				button.setAttribute('aria-pressed', String(isActive));
+			});
+			return nextMode;
+		}
+
+		buttons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				writeStoredMode(applyMode(button.getAttribute('data-list-view-mode')));
+			});
+		});
+
+		applyMode(readStoredMode());
+	})();
+</script>

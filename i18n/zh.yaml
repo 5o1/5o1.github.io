@@ -1,3 +1,8 @@
 publication_url: 链接
 publication_venue: 发表渠道
 publication_year: 年份
+category_filter_label: 按类别筛选
+category_filter_title: 分类
+category_filter_all: 全部
+category_filter_status: "显示 {n} / {total} 项"
+category_filter_empty: 所选类别下暂无内容。

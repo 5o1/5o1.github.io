@@ -1,0 +1,58 @@
+/* Article TOC as a sidebar (layouts/single.html, assets/js/toc-spy.js).
+   Narrow screens keep the theme's collapsible TOC above the content. From
+   960px (the category filter's breakpoint) the TOC moves into a sticky panel
+   that reuses the CV page's panel and TOC styles and sits where the projects
+   list puts its filter, so the text column doesn't move between the two. */
+
+:root {
+  --toc-aside-width: 248px; /* same as the CV sidebar and the category filter */
+}
+
+.toc-aside {
+  display: none;
+}
+
+@media screen and (min-width: 960px) {
+  body:has(.toc-layout) .main {
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+  }
+
+  .toc-layout {
+    display: grid;
+    grid-template-columns: var(--toc-aside-width) minmax(0, 1fr);
+    column-gap: max(var(--gap), calc(var(--nav-width) - var(--main-width) - var(--toc-aside-width)));
+  }
+
+  .toc-aside {
+    display: block;
+    align-self: start;
+    position: sticky;
+    top: var(--gap);
+    /* Line the panel up with the breadcrumbs (.post-header's top margin). */
+    margin-top: 24px;
+    max-height: calc(100vh - var(--gap) * 2);
+    overflow-y: auto;
+  }
+
+  .toc-layout .post-single {
+    min-width: 0;
+  }
+
+  .toc-layout .post-single > .toc {
+    display: none;
+  }
+
+  .toc-aside .cv-toc a {
+    color: var(--secondary);
+    transition: color 0.15s ease;
+  }
+
+  .toc-aside .cv-toc a:hover,
+  .toc-aside .cv-toc a.is-active {
+    color: var(--primary);
+  }
+
+  .toc-aside .cv-toc a.is-active {
+    font-weight: 600;
+  }
+}

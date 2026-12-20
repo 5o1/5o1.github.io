@@ -14,6 +14,8 @@ Personal bilingual (en + zh) blog at `https://5o1.github.io/`, built with **Hugo
 | Production build (matches CI) | `hugo build --gc --minify --baseURL "https://5o1.github.io/" --cacheDir /tmp/hugo_cache` |
 | Install Dart Sass locally | Required to compile `assets/css/extended/*.css`; CI installs v1.99.0 to `~/.local/dart-sass` |
 
+`hugo server`'s incremental rebuilds sometimes go stale: `/zh/` bundle images 404 after files are added to a bundle, or a `/zh/` page keeps its old text when the en and zh files of a bundle change together. Restart `hugo server` in that case; a full build is always correct.
+
 Hugo extended + Dart Sass must both be on `$PATH`; `assets/css/extended/` uses SCSS-style features that depend on Sass.
 
 ## Playwright MCP
@@ -31,14 +33,17 @@ Browsers are preinstalled under `~/.cache/ms-playwright/` (chromium-1223, firefo
 `layouts/` shadows the PaperMod theme for the homepage, lists, singles, and most partials. The taxonomy in this repo:
 
 - **Homepage (`index.html` / `index.zh.html`)** — both call `partials/cv_home.html`. The CV layout is geometry-based: a fixed-position sidebar (name + photo + contact links) that scroll-syncs with the main column, defined in `assets/css/extended/cv.css`. The sidebar pieces are collected by the `cvside` shortcode into `$.Page.Scratch`, then rendered by `partials/cv_profile.html`.
-- **List (`list.html`)** — overrides PaperMod's list to add a **cards ↔ text view toggle** (the toolbar JS lives in PaperMod; this layout's CSS rules in `assets/css/extended/cover-side.css` are gated on `body[data-list-view="cards|details"]`). Supports a per-page **side-cover layout** configured via `params.cover.pages.<slug>`.
-- **Single (`single.html`)** — adds cover image, breadcrumbs, TOC, edit-post link, and translation list. Per-page cover config flows through `partials/cover.html`.
+- **List (`list.html`)** — overrides PaperMod's list to add a **cards ↔ text view toggle**. Cards is the default; `localStorage.paperModListView` is written only when the visitor clicks a button. An inline script in `list.html` sets `body[data-list-view]` before the entries render, and `partials/extend_footer.html` (overriding the vendored theme's copy) wires the buttons. The CSS rules in `assets/css/extended/cover-side.css` are gated on `body[data-list-view="cards|details"]`. Supports a per-page **side-cover layout** configured via `params.cover.pages.<slug>`. Each card is rendered by `partials/list_entry.html`.
+- **Category filter (projects list)** — multi-select filter (union of the chosen categories) over the entries' `categories` front matter. A section opts in by adding the `filterindex` output format to its `_index.*.md` `outputs` (see `content/projects/`). At build time `layouts/list.filterindex.json` writes `filter-index.json` (each entry's category keys + card HTML from `list_entry.html`). `assets/js/category-filter.js` fetches it only once the visitor touches the filter, then filters and paginates client-side. The unfiltered list stays server-paginated. Filtered URLs look like `?category=a,b&page=2`. Category keys come from `partials/category_filter/terms.html` (anchorized names). The panel (`partials/category_filter/panel.html`, CSS `category-filter.css`) is a sticky sidebar at ≥ 960px and a chip row below that. It only appears when the entries use at least 2 categories. Without JS, each option links to its `/categories/<key>/` taxonomy page.
+- **Single (`single.html`)** — adds cover image, breadcrumbs, TOC, edit-post link, and translation list. Per-page cover config flows through `partials/cover.html`. With `ShowToc` and at least one heading, the TOC is a sticky left sidebar at ≥ 960px. It reuses the CV page's `.cv-panel`/`.cv-toc` styles, and `assets/js/toc-spy.js` highlights the section being read (`toc-side.css`). Below 960px the theme's collapsible TOC stays above the content.
+- **Math (`_markup/render-passthrough.html`)** — Goldmark passthrough (`\( \)` inline; `$$ $$` or `\[ \]` block) is rendered with KaTeX at build time by `transform.ToMath`. KaTeX 0.16.47 CSS + woff2 fonts are self-hosted in `static/katex/`, and `partials/extend_head.html` links the CSS only on pages whose content set the `hasMath` page store flag. Raw HTML such as `<sub>` is stripped from Markdown, so write subscripts as math.
+- **Shortcode overrides** — `figure` (PaperMod's, but `src` and `link` resolve to the page-bundle resource so images work on `/zh/` pages) and `video` (`{{< video src= poster= caption= >}}`; raw HTML is off in Markdown).
 - **Code fences (`_markup/render-codeblock.html`)** — global render hook. Wraps every fenced code block in a header bar (language label + copy-to-clipboard button). Language labels and copy button text come from per-language `params.code.aliases` and `params.code.copyButtonText` in `hugo.yaml` (defined once with a YAML anchor `&code_aliases` and reused in both `en` and `zh`).
 
 ## Custom shortcodes (`layouts/shortcodes/`)
 
 - `publications` — `{{< publications bib="conference.bib" defaultCover="/images/paper-placeholder.svg" >}}`. Reads a `.bib` file from the **current page bundle** via `.Page.Resources.GetMatch`, parses `@…{…}` entries with regex (no Python/BibTeX toolchain), sorts by year descending, and renders one card per entry via `partials/publication_entry.html`. Supported fields: `title, author, year, doi, url, booktitle, journal, cover`. DOI takes precedence over `url` for the card link. The `cover` field, if it starts with `/`, resolves under `static/`; otherwise it's looked up in the page bundle.
-- `cvside` — pushes CV sidebar data (`name`, `photo`, contact links with `name/icon/url`) into `$.Page.Scratch`. Used only on the home/CV page; consumed later by `partials/cv_profile.html`.
+- `cvside` — stores CV sidebar data (`name`, `photo`, contact links with `name/icon/url`) in `$.Page.Scratch`. Used only on the home/CV page; consumed later by `partials/cv_profile.html`. Contacts go into a map keyed by shortcode position, never appended to a list: `hugo server` keeps Scratch across rebuilds and re-runs shortcodes when a shortcode template changes, so appending duplicated the icons.
 - `row` — wraps `.Inner` in `<div class="row-text-wrap">` whose first-paragraph image floats right. Used in `projects/torchextractx/index.*.md`.
 
 ## Bilingual content convention
@@ -47,6 +52,8 @@ Browsers are preinstalled under `~/.cache/ms-playwright/` (chromium-1223, firefo
 - Per-page translations live as siblings: `index.en.md` + `index.zh.md` (or `_index.md` + `_index.zh.md` for sections). `layouts/partials/translation_list.html` links between them.
 - New post: `hugo new content/projects/<slug>/index.en.md` then create `index.zh.md` next to it. Add a `cover.png` (≈16:9, ≤ a few MB) to the page bundle if you want the side cover.
 - Page bundles must be **leaf bundles** (have an `index.*.md`) so `.Page.Resources.GetMatch` can find sibling `*.bib` and cover images.
+- A bundle needs its default-language file (`index.en.md`) even while only the zh text exists (keep it `draft: true`). With only `index.zh.md`, Hugo attaches no resources to the page and its figures 404.
+- Portrait images: `{{< figure class="portrait" ... >}}` caps the width at 480px on desktop (`assets/css/extended/figure.css`).
 
 ## Cover configuration
 

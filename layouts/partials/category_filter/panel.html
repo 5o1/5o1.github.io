@@ -1,0 +1,29 @@
+{{- /* Category filter: a sidebar panel on wide screens, a row of chips on narrow
+       ones (assets/css/extended/category-filter.css). Without JS each option is
+       a plain link: "All" to the section, a category to its taxonomy page.
+       assets/js/category-filter.js turns them into multi-select toggles.
+       Args: Page (the section), Facets (category_filter/facets.html), Total. */ -}}
+<aside class="cf-aside">
+  <nav class="cf" aria-label="{{ i18n "category_filter_label" }}" data-cf-panel>
+    <h2 class="cf__title">{{ i18n "category_filter_title" }}</h2>
+    <ul class="cf__list">
+      <li class="cf__item cf__item--all">
+        <a class="cf__opt is-active" href="{{ .Page.RelPermalink }}" data-cf-all>
+          <span class="cf__box" aria-hidden="true"></span>
+          <span class="cf__name">{{ i18n "category_filter_all" }}</span>
+          <span class="cf__count">{{ .Total }}</span>
+        </a>
+      </li>
+      {{- range .Facets }}
+      <li class="cf__item">
+        <a class="cf__opt" href="{{ .href }}" data-cf-key="{{ .key }}">
+          <span class="cf__box" aria-hidden="true"></span>
+          <span class="cf__name">{{ .name }}</span>
+          <span class="cf__count">{{ .count }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="cf__status" data-cf-status aria-live="polite"></p>
+  </nav>
+</aside>

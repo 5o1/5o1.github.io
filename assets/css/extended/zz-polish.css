@@ -76,3 +76,11 @@ body .list-view-toolbar-actions {
 .publications-list + p {
   margin-top: 0.9rem;
 }
+
+/* Text view on phones: the theme moves the date to column 1 but leaves it in
+   row 1, on top of the title. Let it flow below the summary instead. */
+@media screen and (max-width: 768px) {
+  html body[data-list-view="details"] .post-entry .entry-footer {
+    grid-row: auto;
+  }
+}

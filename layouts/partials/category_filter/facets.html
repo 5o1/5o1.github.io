@@ -1,0 +1,15 @@
+{{- /* Categories used by the given pages, with counts.
+       Arg: a page collection. Returns a slice of dict {key, name, href, count},
+       most-used first, ties by name. */ -}}
+{{- $s := newScratch -}}
+{{- range . -}}
+  {{- range partial "category_filter/terms.html" . -}}
+    {{- $count := 1 -}}
+    {{- with index ($s.Get "facets" | default dict) .key -}}
+      {{- $count = add .count 1 -}}
+    {{- end -}}
+    {{- $s.SetInMap "facets" .key (dict "key" .key "name" .name "href" .href "count" $count) -}}
+  {{- end -}}
+{{- end -}}
+{{- $facets := sort ($s.GetSortedMapValues "facets" | default slice) "name" -}}
+{{- return sort $facets "count" "desc" -}}

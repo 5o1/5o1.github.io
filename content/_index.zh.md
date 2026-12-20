@@ -50,7 +50,7 @@ UseHugoToc: true
 
 **灵巧操作（2026 至今）**：让机器人灵巧手操作实体游戏手柄。这是对小型铰接物体的接触密集型操作，每个按键和摇杆的读数都能精确、实时地反馈手指做了什么。
 
-* [**xbox_gamepad_physics**](https://github.com/5o1/xbox_gamepad_physics)：可物理仿真的 Xbox One S 手柄，支持 RoboTwin/SAPIEN 与 MuJoCo（Isaac Lab 预览），含 20 个可动控件、21 路输入信号和 SDF 碰撞网格。
+* [**xbox_gamepad_physics**](https://github.com/5o1/xbox_gamepad_physics)：可物理仿真的 Xbox One S 手柄，支持 RoboTwin/SAPIEN 与 MuJoCo（Isaac Lab 预览），含 20 个可动控件、21 路输入信号和 SDF 碰撞网格。（[项目介绍](projects/xbox-gamepad-physics/)）
 * [**gamepad_vla**](https://github.com/5o1/gamepad_vla)：在真实工作站（双臂 + LinkerHand G20 灵巧手）上的数据采集与控制平台，包括手套与主臂遥操作、已标定的相机孪生、仿真与实机后端，以及 LeRobot 格式导出。
 * [**resnake_gym**](https://github.com/5o1/resnake_gym)：以标准化手柄报告为动作空间、显式模拟延迟与丢帧的强化学习环境，使游戏策略与灵巧手控制器共用同一接口。
 

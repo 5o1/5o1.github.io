@@ -1,0 +1,7 @@
+/* Portrait figures ({{< figure class="portrait" >}}): full width would make
+   them taller than the screen on desktop, so cap the width and center them. */
+.post-content figure.portrait img {
+    width: auto;
+    max-width: min(100%, 480px);
+    margin-inline: auto;
+}

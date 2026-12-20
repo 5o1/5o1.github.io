@@ -6,6 +6,22 @@
 {{- $isHidden := (index $coverConfig "hiddenInSingle" | default site.Params.cover.hiddenInSingle | default false) }}
 {{- $singleAspectRatio := (index $coverConfig "singleAspectRatio" | default "21 / 9") }}
 
+{{- /* Sidebar TOC on wide screens (assets/css/extended/toc-side.css). The
+       theme's collapsible TOC inside the article stays for narrow screens. */ -}}
+{{- $toc := "" }}
+{{- if .Param "ShowToc" }}{{ $toc = .TableOfContents }}{{ end }}
+{{- $sideToc := strings.Contains $toc "<li>" }}
+{{- if $sideToc }}
+<div class="toc-layout">
+<aside class="toc-aside">
+  <section class="cv-panel toc-panel">
+    <h2 class="cv-panel-title">{{ i18n "toc" | default "Table of Contents" }}</h2>
+    {{- /* Drop the id: the in-article copy already uses #TableOfContents. */}}
+    <div class="cv-toc" data-toc-spy>{{ replace $toc `id="TableOfContents"` "" | safeHTML }}</div>
+  </section>
+</aside>
+{{- end }}
+
 <article class="post-single"{{ if not $isHidden }} style="{{ printf "--entry-cover-single-ratio: %s;" $singleAspectRatio | safeCSS }}"{{ end }}>
   <header class="post-header">
     {{ partial "breadcrumbs.html" . }}
@@ -69,5 +85,11 @@
   {{- partial "comments.html" . }}
   {{- end }}
 </article>
+
+{{- if $sideToc }}
+</div>{{/* .toc-layout */}}
+{{- $js := resources.Get "js/toc-spy.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
 
 {{- end }}{{/* end main */}}

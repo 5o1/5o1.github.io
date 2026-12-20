@@ -1,6 +1,7 @@
 baseURL: "https://5o1.github.io/"
 title: Yuyang Li
-paginate: 5
+pagination:
+  pagerSize: 10 # Hugo default; replaces the old `paginate` key, which current Hugo ignores
 theme: PaperMod
 
 defaultContentLanguage: en
@@ -57,6 +58,16 @@ buildExpired: false
 minify:
   disableXML: true
   minifyOutput: true
+
+# Build-time card index for the category filter on section lists. A section
+# opts in by listing it in its _index.md `outputs` (see content/projects/).
+# Rendered by layouts/list.filterindex.json; read by assets/js/category-filter.js.
+outputFormats:
+  FilterIndex:
+    mediaType: application/json
+    baseName: filter-index
+    isPlainText: true
+    notAlternative: true
 
 params:
   mainSections: ["none"]
@@ -135,6 +146,106 @@ params:
     hiddenInList: true # hide on list pages and home
     hiddenInSingle: true # hide on single page
     pages:
+      projects/xbox-gamepad-physics:
+        image: "cover.jpg"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/lessons-in-cast:
+        image: "cover.png"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/mayoiga:
+        image: "cover.png"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/integrated-ide:
+        image: "cover.png"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/workstation-probe:
+        image: "cover.png"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/torchunique:
+        image: "cover.png"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/panthera-webcam-teleop:
+        image: "cover.jpg"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/conv-moe:
+        image: "cover.jpg"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/summerfall-courtyard:
+        image: "cover.jpg"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
+      projects/dratamer-dragirl:
+        image: "cover.jpg"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
       projects/torchextractx:
         image: "cover.png"
         hiddenInSingle: false
@@ -180,6 +291,16 @@ menu:
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true
 markup:
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['\[', '\]']
+            - ['$$', '$$']
+          inline:
+            - ['\(', '\)']
   highlight:
     noClasses: false
     # anchorLineNos: true

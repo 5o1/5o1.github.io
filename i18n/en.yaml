@@ -1,3 +1,8 @@
 publication_url: URL
 publication_venue: Venue
 publication_year: Year
+category_filter_label: Filter by category
+category_filter_title: Categories
+category_filter_all: All
+category_filter_status: "Showing {n} of {total}"
+category_filter_empty: Nothing in the selected categories yet.

@@ -1,0 +1,13 @@
+{{- /* Card index for the category filter (assets/js/category-filter.js).
+       Entries keep the list page's order; `h` is the card HTML from the same
+       partial list.html uses, `c` the category keys from category_filter/terms. */ -}}
+{{- $entries := slice -}}
+{{- range union .RegularPages .Sections -}}
+  {{- $keys := slice -}}
+  {{- range partial "category_filter/terms.html" . -}}
+    {{- $keys = $keys | append .key -}}
+  {{- end -}}
+  {{- $html := partial "list_entry.html" (dict "Page" . "Class" "post-entry") -}}
+  {{- $entries = $entries | append (dict "c" $keys "h" (trim $html " \n\t")) -}}
+{{- end -}}
+{{- dict "entries" $entries | jsonify (dict "noHTMLEscape" true) -}}

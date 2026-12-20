@@ -1,0 +1,16 @@
+{{- /* A video with a caption, laid out like Hugo's figure shortcode.
+       Usage: {{< video src="clip.mp4" poster="clip.jpg" caption="..." >}}
+       src and poster are looked up in the page bundle first, then used as-is.
+       Raw HTML is off in this site's Markdown, so videos need this shortcode. */ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end -}}
+{{- $poster := .Get "poster" | default "" -}}
+{{- with $poster }}{{ with $.Page.Resources.Get . }}{{ $poster = .RelPermalink }}{{ end }}{{ end -}}
+<figure class="video-figure">
+  <video controls preload="metadata" playsinline{{ with $poster }} poster="{{ . }}"{{ end }}>
+    <source src="{{ $src }}" type="video/mp4">
+  </video>
+  {{- with .Get "caption" }}
+  <figcaption><p>{{ . | markdownify }}</p></figcaption>
+  {{- end }}
+</figure>

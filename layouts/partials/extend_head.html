@@ -1,0 +1,7 @@
+{{- /* KaTeX styles for pages whose content has math (set by _markup/render-passthrough.html). WordCount renders the content first so the flag is known here. */ -}}
+{{- if .IsPage }}
+  {{- $noop := .WordCount }}
+  {{- if .Store.Get "hasMath" }}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+  {{- end }}
+{{- end }}

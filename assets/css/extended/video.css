@@ -1,0 +1,10 @@
+/* layouts/shortcodes/video.html: a full-width player with the same corner
+   radius as the site's images; the caption reuses the theme's figure style. */
+.video-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius);
+}

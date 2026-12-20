@@ -1,10 +1,17 @@
+{{- /* Collects CV sidebar data for partials/cv_home.html.
+       `hugo server` keeps a page's Scratch across rebuilds and re-runs its
+       shortcodes whenever a shortcode template changes, so appending contacts
+       to a list duplicated them on every such rebuild. Each contact is set in a
+       map keyed by the shortcode's position instead, which makes a re-run
+       overwrite rather than append. The map name carries a hash of the page
+       content, so an edited page never picks up entries from an older version.
+       cv_home.html must use the same name. */ -}}
 {{- $kind := (.Get "kind") | default "contact" -}}
 {{- if eq $kind "name" -}}
   {{- $.Page.Scratch.Set "cvSidebarName" (trim .Inner " \n\t") -}}
 {{- else if eq $kind "photo" -}}
   {{- $.Page.Scratch.Set "cvSidebarPhoto" (trim .Inner " \n\t") -}}
 {{- else if eq $kind "contact" -}}
-  {{- $contacts := $.Page.Scratch.Get "cvSidebarContacts" | default slice -}}
-  {{- $contacts = $contacts | append (dict "name" (.Get "name") "icon" (.Get "icon") "url" (.Get "url")) -}}
-  {{- $.Page.Scratch.Set "cvSidebarContacts" $contacts -}}
+  {{- $map := printf "cvSidebarContacts-%s" (md5 .Page.RawContent) -}}
+  {{- $.Page.Scratch.SetInMap $map (printf "%04d" .Ordinal) (dict "name" (.Get "name") "icon" (.Get "icon") "url" (.Get "url")) -}}
 {{- end -}}

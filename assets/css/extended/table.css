@@ -1,0 +1,19 @@
+/* PaperMod's reset sets `word-break: keep-all` on tables, which stops Chinese text from wrapping inside cells,
+   so zh tables overflow on phones. Latin text wraps at spaces either way. */
+.post-content table {
+    word-break: normal;
+}
+
+/* Narrow screens: tighter cells so tables with long Latin names (e.g. PatchConvMoE) still fit.
+   Same selector as PaperMod's md-content.css so this rule wins. */
+@media (max-width: 600px) {
+    .md-content table:not(.highlighttable, .highlight table, .gist .highlight) {
+        font-size: 0.9em;
+    }
+
+    .md-content table:not(.highlighttable, .highlight table, .gist .highlight) th,
+    .md-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+        min-width: 0;
+        padding: 6px 8px;
+    }
+}

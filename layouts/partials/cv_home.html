@@ -2,7 +2,8 @@
 
 {{- $sidebarName := .Scratch.Get "cvSidebarName" | default (.Title | default site.Title) -}}
 {{- $sidebarPhoto := .Scratch.Get "cvSidebarPhoto" | default "life_photo.png" -}}
-{{- $sidebarContacts := .Scratch.Get "cvSidebarContacts" | default slice -}}
+{{- /* Contacts are a map keyed by shortcode position; see shortcodes/cvside.html. */ -}}
+{{- $sidebarContacts := .Scratch.GetSortedMapValues (printf "cvSidebarContacts-%s" (md5 .RawContent)) | default slice -}}
 
 <div class="cv-layout" data-cv-layout>
   <aside class="cv-sidebar">

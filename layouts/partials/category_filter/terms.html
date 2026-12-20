@@ -1,0 +1,9 @@
+{{- /* Returns the page's categories as a slice of dict {key, name, href}.
+       `key` is the anchorized name ("deep-learning", "机器人"). It is the id the
+       filter uses in the sidebar (data-cf-key), filter-index.json and the
+       ?category= query, so every caller must go through this partial. */ -}}
+{{- $out := slice -}}
+{{- range .GetTerms "categories" -}}
+  {{- $out = $out | append (dict "key" (.LinkTitle | anchorize) "name" .LinkTitle "href" .RelPermalink) -}}
+{{- end -}}
+{{- return $out -}}

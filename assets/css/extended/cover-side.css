@@ -101,12 +101,28 @@ body[data-list-view="cards"] .post-entry .entry-link {
 }
 
 @media screen and (max-width: 768px) {
-    body[data-list-view="cards"] .post-entry.cover-side {
+    /* Stack cover above text. Must name .cover-left/.cover-right to outrank
+       the row / row-reverse rules above. */
+    body[data-list-view="cards"] .post-entry.cover-side,
+    body[data-list-view="cards"] .post-entry.cover-side.cover-left,
+    body[data-list-view="cards"] .post-entry.cover-side.cover-right {
         flex-direction: column;
     }
 
     body[data-list-view="cards"] .post-entry.cover-side .entry-cover {
+        /* In a column the 240px flex-basis would set the height; let the
+           aspect ratio do it instead. */
+        flex: none;
         width: 100%;
         aspect-ratio: var(--entry-cover-ratio, 16 / 9);
     }
+
+    body[data-list-view="cards"] .post-entry.cover-side .entry-body {
+        width: 100%;
+    }
+}
+/* Text view: let the side-cover wrapper's children join the row grid
+   (title + date on one line, summary below) like cards without a cover. */
+body[data-list-view="details"] .post-entry.cover-side .entry-body {
+    display: contents;
 }

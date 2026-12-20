@@ -1,0 +1,325 @@
+/* Category filter on section lists (layouts/list.html,
+   layouts/partials/category_filter/panel.html, assets/js/category-filter.js).
+
+   Narrow screens: header, a row of chips, then the list.
+   Wide screens (>= 960px): a sticky sidebar panel in the style of the CV
+   page's panels, with the list in a column as wide as on other list pages.
+   The block spans the header's width, so the sidebar lines up with the logo
+   and the list with the menu. */
+
+:root {
+  --cf-aside-width: 248px; /* same as the CV sidebar */
+}
+
+.cf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "filter"
+    "content"
+    "list";
+}
+
+.cf-layout > .page-header {
+  grid-area: header;
+  min-width: 0;
+  /* PaperMod centres it with auto side margins; in a grid cell that would
+     also shrink it to its content. */
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.cf-layout > .post-content {
+  grid-area: content;
+  min-width: 0;
+}
+
+.cf-aside {
+  grid-area: filter;
+  min-width: 0;
+}
+
+.cf-results {
+  grid-area: list;
+  min-width: 0;
+  outline: none;
+  transition: opacity 0.18s ease;
+}
+
+/* Chips (default, narrow screens) ----------------------------------------- */
+
+.cf {
+  margin: 0 0 var(--gap);
+}
+
+.cf__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cf__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cf__item {
+  margin: 0;
+}
+
+.cf__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  color: var(--primary);
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cf__opt:hover {
+  border-color: var(--tertiary);
+}
+
+.cf__opt:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.cf__opt.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--theme);
+}
+
+.cf__box {
+  display: none;
+}
+
+.cf__count {
+  color: var(--secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf__opt.is-active .cf__count {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.cf__status {
+  margin: 10px 0 0;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.cf__status:empty {
+  display: none;
+}
+
+/* Sidebar panel (wide screens) -------------------------------------------- */
+
+@media screen and (min-width: 960px) {
+  body:has(.cf-layout) .main {
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+  }
+
+  .cf-layout {
+    grid-template-columns: var(--cf-aside-width) minmax(0, 1fr);
+    /* The trailing 1fr row takes up any height the sticky sidebar adds, so
+       the header and list rows stay tight. */
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "filter header"
+      "filter content"
+      "filter list"
+      "filter .";
+    column-gap: max(var(--gap), calc(var(--nav-width) - var(--main-width) - var(--cf-aside-width)));
+  }
+
+  .cf-aside {
+    align-self: start;
+    position: sticky;
+    top: var(--gap);
+    /* Line the panel up with the header's breadcrumbs. */
+    margin-top: 24px;
+  }
+
+  .cf {
+    margin: 0;
+    max-height: calc(100vh - var(--gap) * 2);
+    overflow-y: auto;
+    padding: calc(var(--gap) * 0.95);
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .cf__title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    margin: 0 0 0.8rem;
+    color: var(--secondary);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cf__list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin: 0 -8px;
+  }
+
+  .cf__item--all {
+    margin-bottom: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cf__opt {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    min-height: 0;
+    padding: 6px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--content);
+    font-size: 15px;
+    line-height: 1.45;
+    white-space: normal;
+  }
+
+  .cf__opt:hover {
+    background: var(--code-bg);
+  }
+
+  .cf__opt.is-active {
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .cf__opt.is-active:hover {
+    background: var(--code-bg);
+  }
+
+  .cf__box {
+    display: block;
+    position: relative;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--tertiary);
+    border-radius: 2px;
+    background: var(--theme);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .cf__opt:hover .cf__box {
+    border-color: var(--secondary);
+  }
+
+  .cf__opt.is-active .cf__box {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .cf__opt.is-active .cf__box::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 1.5px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--theme);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .cf__name {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .cf__count,
+  .cf__opt.is-active .cf__count {
+    margin-left: auto;
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  .cf__status {
+    margin: 10px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Results ----------------------------------------------------------------- */
+
+html.cf-pending .cf-results {
+  visibility: hidden;
+}
+
+.cf-results.is-loading {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cf-results.cf-enter > * {
+  animation: cf-enter 0.22s ease both;
+}
+
+@keyframes cf-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.cf-empty {
+  margin: 0 0 var(--gap);
+  padding: calc(var(--gap) * 1.5) var(--gap);
+  border: 1px dashed var(--tertiary);
+  border-radius: var(--radius);
+  color: var(--secondary);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-results,
+  .cf__opt,
+  .cf__box {
+    transition: none;
+  }
+
+  .cf-results.cf-enter > * {
+    animation: none;
+  }
+}

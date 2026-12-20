@@ -55,7 +55,7 @@ Team *hulab-dl*, CMRxRecon2025 (MICCAI 2025): **6th of 10** in Regular Task 1 (m
 
 **Dexterous manipulation (2026 – present)** — A robot hand operating a physical gamepad: contact-rich manipulation of a small articulated device, where every button and stick reading gives exact, real-time feedback on what the fingers did.
 
-* [**xbox_gamepad_physics**](https://github.com/5o1/xbox_gamepad_physics) — A physically simulated Xbox One S gamepad for RoboTwin/SAPIEN and MuJoCo (Isaac Lab preview): 20 actuated controls, 21 input channels, and SDF collision meshes.
+* [**xbox_gamepad_physics**](https://github.com/5o1/xbox_gamepad_physics) — A physically simulated Xbox One S gamepad for RoboTwin/SAPIEN and MuJoCo (Isaac Lab preview): 20 actuated controls, 21 input channels, and SDF collision meshes. ([write-up](projects/xbox-gamepad-physics/))
 * [**gamepad_vla**](https://github.com/5o1/gamepad_vla) — Data collection and control on a real workcell (dual arms with LinkerHand G20 hands): glove and master-arm teleoperation, a calibrated camera twin, simulated and real backends, and LeRobot export.
 * [**resnake_gym**](https://github.com/5o1/resnake_gym) — An RL environment whose action space is a standardized gamepad report with explicit latency and frame drops, so that a game policy and a hand controller share one interface.
 
