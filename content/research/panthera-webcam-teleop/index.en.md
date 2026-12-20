@@ -1,6 +1,7 @@
 ---
 title: "Teleoperating a Panthera Arm with a Laptop Webcam"
-date: 2026-12-21T01:00:00+09:00
+date: 2026-09-02
+aliases: ["/projects/panthera-webcam-teleop/"]
 draft: false
 description: "A toy from when I first got into robotics: a laptop webcam estimates the pose of my right arm, and a Panthera-HT arm follows the wrist left-right and up-down."
 summary: "A toy from when I first got into robotics: a laptop webcam estimates the pose of my right arm, and a Panthera-HT arm follows the wrist left-right and up-down."

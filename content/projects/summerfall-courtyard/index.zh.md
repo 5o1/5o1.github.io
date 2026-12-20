@@ -1,6 +1,6 @@
 ---
 title: "夏末小院"
-date: 2026-12-20T23:00:00+09:00
+date: 2026-10-14
 draft: false
 description: "浅测 Opus 的美术和音乐：一个用代码逐像素绘制、用 Web Audio 实时合成配乐的生成式像素小院。"
 summary: "浅测 Opus 的美术和音乐：一个用代码逐像素绘制、用 Web Audio 实时合成配乐的生成式像素小院。"

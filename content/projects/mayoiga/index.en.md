@@ -1,6 +1,6 @@
 ---
 title: "mayoiga: Mapping Home Service Ports to Campus"
-date: 2026-12-21T01:50:00+09:00
+date: 2026-08-03
 draft: false
 description: "Maps TCP ports on a remote machine one by one to local ports, for reaching a home NAS, a Minecraft server and network services built by agents from campus, without setting up a virtual LAN."
 summary: "Maps TCP ports on a remote machine one by one to local ports, for reaching a home NAS, a Minecraft server and network services built by agents from campus, without setting up a virtual LAN."

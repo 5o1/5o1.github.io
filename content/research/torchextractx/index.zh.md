@@ -1,10 +1,11 @@
 ---
 title: "TorchExtraContext"
 date: 2026-05-19
+aliases: ["/projects/torchextractx/"]
 draft: false
 description: "用来从深层网络传递loss/metric/log的工具。"
 summary: "用来从深层网络传递loss/metric/log的工具。"
-tags: ["PyTorch", "MoE", "Deep Learning", "Tooling"]
+tags: ["PyTorch", "Mixture of Experts", "Deep Learning", "Tooling"]
 categories: ["深度学习", "工具"]
 ShowToc: true
 TocOpen: false

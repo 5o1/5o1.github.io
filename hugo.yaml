@@ -13,6 +13,16 @@ languages:
     label: "English"
     locale: "en-US"
     weight: 1
+    menus:
+      main:
+        - identifier: research
+          name: Research
+          url: /research/
+          weight: 4
+        - identifier: projects
+          name: Projects
+          url: /projects/
+          weight: 5
     params:
       editPost:
         Text: "Edit"
@@ -43,6 +53,16 @@ languages:
     label: "中文"
     locale: "zh-CN"
     weight: 2
+    menus:
+      main:
+        - identifier: research
+          name: Research
+          url: /research/
+          weight: 4
+        - identifier: projects
+          name: Projects
+          url: /projects/
+          weight: 5
     params:
       editPost:
         Text: "编辑"
@@ -60,7 +80,7 @@ minify:
   minifyOutput: true
 
 # Build-time card index for the category filter on section lists. A section
-# opts in by listing it in its _index.md `outputs` (see content/projects/).
+# opts in by listing it in its _index.md `outputs` (see content/research/ and content/projects/).
 # Rendered by layouts/list.filterindex.json; read by assets/js/category-filter.js.
 outputFormats:
   FilterIndex:
@@ -146,7 +166,7 @@ params:
     hiddenInList: true # hide on list pages and home
     hiddenInSingle: true # hide on single page
     pages:
-      projects/xbox-gamepad-physics:
+      research/xbox-gamepad-physics:
         image: "cover.jpg"
         hiddenInSingle: true
         hiddenInList: false
@@ -196,7 +216,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/torchunique:
+      research/torchunique:
         image: "cover.png"
         hiddenInSingle: true
         hiddenInList: false
@@ -206,7 +226,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/panthera-webcam-teleop:
+      research/panthera-webcam-teleop:
         image: "cover.jpg"
         hiddenInSingle: true
         hiddenInList: false
@@ -216,7 +236,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/conv-moe:
+      research/conv-moe:
         image: "cover.jpg"
         hiddenInSingle: true
         hiddenInList: false
@@ -246,7 +266,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/torchextractx:
+      research/torchextractx:
         image: "cover.png"
         hiddenInSingle: false
         hiddenInList: false
@@ -273,20 +293,7 @@ params:
     limit: 10 # refer: https://www.fusejs.io/api/methods.html#search
     keys: ["title", "permalink", "summary", "content"]
 
-menu:
-  main:
-    - identifier: projects
-      name: Projects
-      url: /projects/
-      weight: 5
-#     - identifier: tags
-#       name: tags
-#       url: /tags/
-#       weight: 20
-#     - identifier: example
-#       name: example.org
-#       url: https://example.org
-#       weight: 30
+# The main menu is defined per language under languages.<lang>.menus.
 
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true

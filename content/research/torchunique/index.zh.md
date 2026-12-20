@@ -1,6 +1,7 @@
 ---
 title: "TorchUnique：在分布式训练的各个进程之间共享对象"
-date: 2026-12-21T01:20:00+09:00
+date: 2025-07-27
+aliases: ["/projects/torchunique/"]
 draft: false
 description: "玩 PyTorch 分布式训练时写的小工具：把普通的 Python 对象变成各个进程共享的对象，各进程可以随时写入，不需要同步调用。"
 summary: "玩 PyTorch 分布式训练时写的小工具：把普通的 Python 对象变成各个进程共享的对象，各进程可以随时写入，不需要同步调用。"

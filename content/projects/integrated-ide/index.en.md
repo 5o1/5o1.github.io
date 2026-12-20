@@ -1,6 +1,6 @@
 ---
 title: "Integrated IDE: Writing Integrated Dynamics Variable Cards as Text"
-date: 2026-12-21T01:40:00+09:00
+date: 2026-08-20
 draft: false
 description: "A client-side toy for the Minecraft mod Integrated Dynamics: write an expression as a few lines of code in the Logic Programmer, press a shortcut, and the Variable Cards it needs are built one after another."
 summary: "A client-side toy for the Minecraft mod Integrated Dynamics: write an expression as a few lines of code in the Logic Programmer, press a shortcut, and the Variable Cards it needs are built one after another."

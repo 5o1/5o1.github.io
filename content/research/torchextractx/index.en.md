@@ -1,10 +1,11 @@
 ---
 title: "TorchExtraContext"
 date: 2026-05-19
+aliases: ["/projects/torchextractx/"]
 draft: false
 description: "A utility for passing loss, metric, and log information out of deep networks."
 summary: "A utility for passing loss, metric, and log information out of deep networks."
-tags: ["PyTorch", "MoE", "Deep Learning", "Tooling"]
+tags: ["PyTorch", "Mixture of Experts", "Deep Learning", "Tooling"]
 categories: ["Deep Learning", "Tooling"]
 ShowToc: true
 TocOpen: false

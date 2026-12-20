@@ -96,10 +96,14 @@
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | relLangURL }}
             {{- $page_url:= $currentPage.RelPermalink }}
             {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
+            {{- /* A section's entry stays active on that section's articles too. */}}
+            {{- $active := or (eq $menu_item_url $page_url) (and (strings.HasPrefix $page_url $menu_item_url) (ne $menu_item_url ("/" | relLangURL))) }}
             <li>
                 <a href="{{ .URL | relLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
-                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
-                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
+                {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}
+                {{- if $active }} aria-current="page" {{- end }}>
+                    <span {{- if $active }} class="active" {{- end }}>
+                        {{- partial "menu_icon.html" .Identifier }}
                         {{- .Pre }}
                         {{- .Name -}}
                         {{ .Post -}}

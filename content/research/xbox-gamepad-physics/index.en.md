@@ -1,6 +1,7 @@
 ---
 title: "A Physically Simulated Xbox One S Gamepad"
 date: 2026-11-05
+aliases: ["/projects/xbox-gamepad-physics/"]
 draft: false
 description: "A physically interactive Xbox One S gamepad for simulation, supporting SAPIEN, MuJoCo and Isaac Lab and outputting standard gamepad signals."
 summary: "A physically interactive Xbox One S gamepad for simulation, supporting SAPIEN, MuJoCo and Isaac Lab and outputting standard gamepad signals."

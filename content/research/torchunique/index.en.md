@@ -1,6 +1,7 @@
 ---
 title: "TorchUnique: Sharing Objects Across Distributed Processes"
-date: 2026-12-21T01:20:00+09:00
+date: 2025-07-27
+aliases: ["/projects/torchunique/"]
 draft: false
 description: "A small tool I wrote while playing with distributed training in PyTorch: it turns an ordinary Python object into one shared by all processes, which can write to it at any time without synchronized calls."
 summary: "A small tool I wrote while playing with distributed training in PyTorch: it turns an ordinary Python object into one shared by all processes, which can write to it at any time without synchronized calls."

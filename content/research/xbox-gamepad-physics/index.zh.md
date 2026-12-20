@@ -1,6 +1,7 @@
 ---
 title: "Xbox One S 手柄的物理仿真资产"
 date: 2026-11-05
+aliases: ["/projects/xbox-gamepad-physics/"]
 draft: false
 description: "仿真平台中可进行物理交互的Xbox One S手柄资产，支持 SAPIEN、MuJoCo 和 Isaac Lab，输出标准手柄信号。"
 summary: "仿真平台中可进行物理交互的Xbox One S手柄资产，支持 SAPIEN、MuJoCo 和 Isaac Lab，输出标准手柄信号。"

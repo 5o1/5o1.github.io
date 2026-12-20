@@ -1,6 +1,6 @@
 ---
 title: "自用多AI agent合作工作流"
-date: 2026-12-20T20:00:00+09:00
+date: 2026-12-04
 draft: false
 description: "Claude 负责派活和验收、Codex 负责执行的多 agent 工作流，以及支撑它的两个 skill：DraTamer 和 DraGirl。"
 summary: "Claude 负责派活和验收、Codex 负责执行的多 agent 工作流，以及支撑它的两个 skill：DraTamer 和 DraGirl。"

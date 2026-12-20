@@ -1,0 +1,52 @@
+/* Main menu (Research, Projects): each entry is a bordered button with an
+   icon (partials/menu_icon.html), so it reads as something to click. The
+   current section's button has a dark border and bold text, also on that
+   section's articles (partials/header.html). */
+#menu {
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+#menu a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--tertiary);
+  border-radius: var(--radius);
+  background: var(--entry);
+  color: var(--primary);
+  font-size: 15px;
+  line-height: 1.4;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#menu a > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+#menu .menu-icon {
+  flex: none;
+  color: var(--secondary);
+}
+
+#menu a:hover,
+#menu a:focus-visible {
+  border-color: var(--secondary);
+}
+
+#menu a:hover .menu-icon,
+#menu a[aria-current] .menu-icon {
+  color: inherit;
+}
+
+/* The theme underlines the active entry; the filled button replaces that. */
+#menu .active {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#menu a[aria-current] {
+  border-color: var(--primary);
+}

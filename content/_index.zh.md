@@ -4,7 +4,6 @@ date: 2026-05-10
 draft: false
 description: "李雨阳（Yuyang Li）：上海交通大学 ScaleLab 研究实习生；上海科技大学生物医学工程硕士。"
 
-tags: ["first"]
 author: "Yuyang Li"
 showToc: true
 TocOpen: false
@@ -26,6 +25,8 @@ UseHugoToc: true
 
 硕士期间，我研究模型在高度异构的训练数据上应如何分配容量，并由此用混合专家模型（MoE）做 MRI 重建。在 ScaleLab，我做灵巧操作，为操作小型铰接设备的灵巧手搭建仿真资产和真机数据链路。
 
+我目前正在寻找博士研究生的机会，方向为具身智能，尤其是灵巧操作。
+
 ---
 
 {{< cvside kind="name" >}}Yuyang Li{{< /cvside >}}
@@ -44,20 +45,21 @@ UseHugoToc: true
 
 {{< publications bib="challenge.bib" defaultCover="/images/paper-placeholder.svg" >}}
 
-队名 *hulab-dl*，CMRxRecon2025（MICCAI 2025）：常规任务 1（多中心泛化）**第 6 名 / 10 队**，常规任务 2（多病种）**第 7 名 / 10 队**。（[最终结果](https://www.synapse.org/Synapse:syn59814210/wiki/634966)）
+队名 *hulab-dl*，CMRxRecon2025（MICCAI 2025）：常规任务 1（多中心泛化）第 6 名（共 10 队），常规任务 2（多病种）第 7 名（共 10 队）。（[最终结果](https://www.synapse.org/Synapse:syn59814210/wiki/634966)）
 
-## 项目精选
+## 精选文章
 
-**灵巧操作（2026 至今）**：让机器人灵巧手操作实体游戏手柄。这是对小型铰接物体的接触密集型操作，每个按键和摇杆的读数都能精确、实时地反馈手指做了什么。
+**Research**
 
-* [**xbox_gamepad_physics**](https://github.com/5o1/xbox_gamepad_physics)：可物理仿真的 Xbox One S 手柄，支持 RoboTwin/SAPIEN 与 MuJoCo（Isaac Lab 预览），含 20 个可动控件、21 路输入信号和 SDF 碰撞网格。（[项目介绍](projects/xbox-gamepad-physics/)）
-* [**gamepad_vla**](https://github.com/5o1/gamepad_vla)：在真实工作站（双臂 + LinkerHand G20 灵巧手）上的数据采集与控制平台，包括手套与主臂遥操作、已标定的相机孪生、仿真与实机后端，以及 LeRobot 格式导出。
-* [**resnake_gym**](https://github.com/5o1/resnake_gym)：以标准化手柄报告为动作空间、显式模拟延迟与丢帧的强化学习环境，使游戏策略与灵巧手控制器共用同一接口。
+* [**卷积网络中的混合专家**](research/conv-moe/)：硕士期间用混合专家做多域 MRI 重建，毕业后尝试把混合专家做成卷积的基本构件，最终得到负结果。
+* [**Xbox One S 手柄的物理仿真资产**](research/xbox-gamepad-physics/)：让灵巧手操作实体游戏手柄的第一步，一个可物理交互的手柄资产，支持 SAPIEN、MuJoCo 和 Isaac Lab，输出标准手柄信号。
+* [**用笔记本摄像头遥操作 Panthera 机械臂**](research/panthera-webcam-teleop/)：刚接触机器人时做的小玩具，用笔记本摄像头估计右臂姿态，让机械臂跟着手腕移动。
 
-**MRI 重建与混合专家模型（硕士课题）**
+**Projects**
 
-* [**Moero**](https://github.com/5o1/Moero)：在深度展开 VarNet 中引入混合专家，用于多对比度 MRI 重建；STACOM 2025 挑战赛论文的代码。
-* [**TorchExtraContext**](https://github.com/5o1/TorchExtraContext)：让嵌套的 PyTorch 模块登记辅助损失与指标（如 MoE 路由损失），无需改动 `forward()` 的返回签名。
+* [**workstation-probe：实验室机器的状态面板**](projects/workstation-probe/)：硕士期间管理实验室计算设备的总结，每台机器上的小服务报告负载，博客页面里的面板实时显示。
+
+更多文章见 [Research](research/) 和 [Projects](projects/) 两个栏目。
 
 ## 教育经历
 
@@ -83,19 +85,12 @@ UseHugoToc: true
 * **工具:** Linux, Git, Docker, LaTeX.
 * **机器人与仿真:** ROS 2, MuJoCo, SAPIEN / RoboTwin, Isaac Lab, LeRobot.
 * **AI 辅助工程:** Claude Code、Codex、Copilot；设计并监督多智能体编程工作流（[DraTamer](https://github.com/5o1/DraTamer)）。
-* **语言:** 英语（CET-4: 478, CET-6: 421）。
+* **语言:** 中文（母语），英语（可作为工作语言）。
 
-## 其他经历
-
-### 竞赛
+## 竞赛
 
 * **2021-07** | **铜奖**，2020 ICPC 亚洲区域赛（沈阳站）。
 * **2021-06** | **一等奖**，第 12 届蓝桥杯全国总决赛（C/C++ A 组）。
 * **2020-12** | **辽宁省二等奖**，第 12 届全国大学生数学竞赛（非数学类）。
 * **2020-11** | **一等奖**，第 11 届蓝桥杯全国总决赛（C/C++ B 组）。
 * **2020-10** | **银奖**，第一届辽宁省大学生程序设计竞赛。
-
-### 奖学金与荣誉
-
-* **2020-09** | **三等奖学金**，东软教育。
-* **2020-09** | **三好学生**。

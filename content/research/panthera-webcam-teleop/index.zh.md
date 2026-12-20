@@ -1,6 +1,7 @@
 ---
 title: "用笔记本摄像头遥操作 Panthera 机械臂"
-date: 2026-12-21T01:00:00+09:00
+date: 2026-09-02
+aliases: ["/projects/panthera-webcam-teleop/"]
 draft: false
 description: "刚接触机器人时做的小玩具：用笔记本摄像头估计右臂的姿态，让 Panthera-HT 机械臂跟着手腕左右、上下移动。"
 summary: "刚接触机器人时做的小玩具：用笔记本摄像头估计右臂的姿态，让 Panthera-HT 机械臂跟着手腕左右、上下移动。"

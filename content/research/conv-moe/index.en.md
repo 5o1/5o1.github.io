@@ -1,6 +1,7 @@
 ---
 title: "Mixture of Experts in Convolutional Networks"
-date: 2026-12-21T00:00:00+09:00
+date: 2026-11-09
+aliases: ["/projects/conv-moe/"]
 draft: false
 description: "Mixture of experts for multi-domain MRI reconstruction during my master's, and an attempt after graduation to make it a building block of convolutions, which ended in a negative result."
 summary: "Mixture of experts for multi-domain MRI reconstruction during my master's, and an attempt after graduation to make it a building block of convolutions, which ended in a negative result."
@@ -116,7 +117,7 @@ $$
 
 \(\lambda_{\text{bal}}\) decays from 0.1 to 0.001, and \(\lambda_{\text{tail}}\) and \(\lambda_z\) are fixed at 0.005 and 0.001. The method is sensitive to \(\lambda_{\text{bal}}\). With an initial value below 0.1, routing always collapses to a single expert. Annealing only lowers the weight further, so with too low an initial value, collapse becomes more likely the longer training runs. With too high an initial value, training slows down and the reconstruction falls below that of a dense network.
 
-The router input is detached from the computation graph, so the routing losses do not propagate into the backbone: in MoRE I found that letting the backbone accommodate the routing badly hurts its reconstruction performance. All these losses arise deep inside the network, and I wrote [TorchExtraContext]({{< relref "/projects/torchextractx" >}}) to carry them out.
+The router input is detached from the computation graph, so the routing losses do not propagate into the backbone: in MoRE I found that letting the backbone accommodate the routing badly hurts its reconstruction performance. All these losses arise deep inside the network, and I wrote [TorchExtraContext]({{< relref "/research/torchextractx" >}}) to carry them out.
 
 ### Load-balancing curves
 
@@ -176,7 +177,7 @@ For sparse activation to actually save computation, the outputs of all experts c
 
 Even though only the selected experts are computed, a Confork layer is still slower than a plain convolution. Each layer additionally performs routing, grouping and several small convolutions; after optimization, one training step of a single layer still launches 85 GPU kernels, against 20 for a plain convolution. On ESANet (RTX 4090, batch size 8, 168 spatial convolutions replaced), a training step takes 4.2 times as long as with plain convolutions; when CUDA graphs remove the kernel launch overhead, the ratio drops to 1.52. In the ImageNet continued-training experiment, excluding data loading, Confork with rank 64 took about 0.72 s per step and the plain network about 0.24 s.
 
-The router reads the output \(Ax\) of the shared projection, and the gradient is stopped before it enters the router. A convolution gives the routing scores of each position for the experts, and its window covers all the positions that the base convolution reads. The router is trained with the methods of the previous section: the gradients of the load-balancing loss, the tail-sparsity loss and the z-loss are injected directly into the routing scores during the backward pass, so the training loop needs no extra loss terms. This is the method added at the end of the [TorchExtraContext]({{< relref "/projects/torchextractx" >}}) article. With per-pixel routing, a batch has tens of thousands of positions, too many to cache as a whole, so the pseudo-batch instead caches a random subset of positions at each step.
+The router reads the output \(Ax\) of the shared projection, and the gradient is stopped before it enters the router. A convolution gives the routing scores of each position for the experts, and its window covers all the positions that the base convolution reads. The router is trained with the methods of the previous section: the gradients of the load-balancing loss, the tail-sparsity loss and the z-loss are injected directly into the routing scores during the backward pass, so the training loop needs no extra loss terms. This is the method added at the end of the [TorchExtraContext]({{< relref "/research/torchextractx" >}}) article. With per-pixel routing, a batch has tens of thousands of positions, too many to cache as a whole, so the pseudo-batch instead caches a random subset of positions at each step.
 
 The selection frequency \(f_j\) in the load-balancing loss can be counted in two ways. The method of the previous section counts selections: \(u_j\) is the number of positions in the current batch that select expert \(j\), and \(f_j\) is the normalized EMA of \(u_j\). The other method replaces \(u_j\) with the sum \(\sum_i p_{i,j}\) of the routing probabilities that the positions assign to expert \(j\), which measures the mean routing probability. When porting the method, we used the latter for a while. In an exploratory ESANet experiment, 122 of 128 layers selected the same expert at every position, yet the load-balancing metric computed from the mean routing probabilities showed perfect balance.
 
