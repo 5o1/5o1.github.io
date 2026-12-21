@@ -1,6 +1,7 @@
 ---
 title: "Integrated IDE：用文本编写 Integrated Dynamics 的变量卡"
 date: 2026-08-20
+aliases: ["/projects/integrated-ide/"]
 draft: false
 description: "给 Minecraft 模组 Integrated Dynamics 做的客户端小玩具：在逻辑编程器里把表达式写成几行代码，按一下快捷键，需要的变量卡就一张张自动做出来。"
 summary: "给 Minecraft 模组 Integrated Dynamics 做的客户端小玩具：在逻辑编程器里把表达式写成几行代码，按一下快捷键，需要的变量卡就一张张自动做出来。"

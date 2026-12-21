@@ -55,11 +55,11 @@ UseHugoToc: true
 * [**Xbox One S 手柄的物理仿真资产**](research/xbox-gamepad-physics/)：让灵巧手操作实体游戏手柄的第一步，一个可物理交互的手柄资产，支持 SAPIEN、MuJoCo 和 Isaac Lab，输出标准手柄信号。
 * [**用笔记本摄像头遥操作 Panthera 机械臂**](research/panthera-webcam-teleop/)：刚接触机器人时做的小玩具，用笔记本摄像头估计右臂姿态，让机械臂跟着手腕移动。
 
-**Projects**
+**Interests**
 
-* [**workstation-probe：实验室机器的状态面板**](projects/workstation-probe/)：硕士期间管理实验室计算设备的总结，每台机器上的小服务报告负载，博客页面里的面板实时显示。
+* [**workstation-probe：实验室机器的状态面板**](interests/workstation-probe/)：硕士期间管理实验室计算设备的总结，每台机器上的小服务报告负载，博客页面里的面板实时显示。
 
-更多文章见 [Research](research/) 和 [Projects](projects/) 两个栏目。
+更多文章见 [Research](research/) 和 [Interests](interests/) 两个栏目。
 
 ## 教育经历
 

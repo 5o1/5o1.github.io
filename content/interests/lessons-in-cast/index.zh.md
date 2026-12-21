@@ -1,6 +1,7 @@
 ---
 title: "Lessons in Cast Core：让 agent 给视觉小说配音"
 date: 2026-10-19
+aliases: ["/projects/lessons-in-cast/"]
 draft: false
 description: "一条把视觉小说台词变成语音的流水线：agent 按剧情顺序标注每句台词的演法，再交给可替换的语音合成后端生成。工程文件已转为私有，这里介绍公开的核心库。"
 summary: "一条把视觉小说台词变成语音的流水线：agent 按剧情顺序标注每句台词的演法，再交给可替换的语音合成后端生成。工程文件已转为私有，这里介绍公开的核心库。"

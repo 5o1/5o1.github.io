@@ -1,6 +1,7 @@
 ---
 title: "workstation-probe: A Status Panel for Lab Machines"
 date: 2026-07-22
+aliases: ["/projects/workstation-probe/"]
 draft: false
 description: "During my master's I managed part of my lab's computing equipment, and workstation-probe is my summary of that work: a small service on each machine reports CPU, memory, GPU and disk load, and a live panel shows it inside a blog page."
 summary: "During my master's I managed part of my lab's computing equipment, and workstation-probe is my summary of that work: a small service on each machine reports CPU, memory, GPU and disk load, and a live panel shows it inside a blog page."

@@ -1,6 +1,7 @@
 ---
 title: "workstation-probe：实验室机器的状态面板"
 date: 2026-07-22
+aliases: ["/projects/workstation-probe/"]
 draft: false
 description: "硕士期间我负责管理实验室的一部分计算设备，workstation-probe 是我对这份工作的总结：每台机器上运行一个小服务报告 CPU、内存、显卡和磁盘的负载，博客页面里嵌入实时刷新的面板。"
 summary: "硕士期间我负责管理实验室的一部分计算设备，workstation-probe 是我对这份工作的总结：每台机器上运行一个小服务报告 CPU、内存、显卡和磁盘的负载，博客页面里嵌入实时刷新的面板。"

@@ -60,11 +60,11 @@ Team *hulab-dl*, CMRxRecon2025 (MICCAI 2025): ranked 6th of 10 teams in Regular 
 * [**A Physically Simulated Xbox One S Gamepad**](research/xbox-gamepad-physics/) — The first step towards a dexterous hand operating a physical gamepad: an interactive gamepad asset for SAPIEN, MuJoCo and Isaac Lab that outputs standard gamepad signals.
 * [**Teleoperating a Panthera Arm with a Laptop Webcam**](research/panthera-webcam-teleop/) — A toy from when I first got into robotics: a laptop webcam estimates the pose of my right arm, and the arm follows the wrist.
 
-**Projects**
+**Interests**
 
-* [**workstation-probe: A Status Panel for Lab Machines**](projects/workstation-probe/) — A summary of managing part of my lab's computing equipment during my master's: a small service on each machine reports its load, and a live panel shows it inside a blog page.
+* [**workstation-probe: A Status Panel for Lab Machines**](interests/workstation-probe/) — A summary of managing part of my lab's computing equipment during my master's: a small service on each machine reports its load, and a live panel shows it inside a blog page.
 
-More articles are in the [Research](research/) and [Projects](projects/) sections.
+More articles are in the [Research](research/) and [Interests](interests/) sections.
 
 ## Education
 

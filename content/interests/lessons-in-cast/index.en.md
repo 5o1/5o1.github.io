@@ -1,6 +1,7 @@
 ---
 title: "Lessons in Cast Core: Letting Agents Voice a Visual Novel"
 date: 2026-10-19
+aliases: ["/projects/lessons-in-cast/"]
 draft: false
 description: "A pipeline that turns visual-novel dialogue into speech: an agent annotates how each line should be performed, in story order, and replaceable speech-synthesis backends generate the audio. The project files are now private; this post covers the public core library."
 summary: "A pipeline that turns visual-novel dialogue into speech: an agent annotates how each line should be performed, in story order, and replaceable speech-synthesis backends generate the audio. The project files are now private; this post covers the public core library."

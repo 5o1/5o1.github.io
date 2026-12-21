@@ -1,6 +1,7 @@
 ---
 title: "Summerfall Courtyard"
 date: 2026-10-14
+aliases: ["/projects/summerfall-courtyard/"]
 draft: false
 description: "A quick test of Opus's art and music: a generative pixel courtyard drawn pixel by pixel in code, with a score synthesized live in Web Audio."
 summary: "A quick test of Opus's art and music: a generative pixel courtyard drawn pixel by pixel in code, with a score synthesized live in Web Audio."

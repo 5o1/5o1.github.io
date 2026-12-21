@@ -1,6 +1,7 @@
 ---
 title: "mayoiga：把家里的服务端口映射到学校"
 date: 2026-08-03
+aliases: ["/projects/mayoiga/"]
 draft: false
 description: "把远端机器上的 TCP 端口逐个映射到本地，用来在学校访问家里的 NAS、Minecraft 服务器和 agent 搭建的网络服务，不需要组建虚拟局域网。"
 summary: "把远端机器上的 TCP 端口逐个映射到本地，用来在学校访问家里的 NAS、Minecraft 服务器和 agent 搭建的网络服务，不需要组建虚拟局域网。"

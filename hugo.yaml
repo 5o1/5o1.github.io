@@ -19,9 +19,9 @@ languages:
           name: Research
           url: /research/
           weight: 4
-        - identifier: projects
-          name: Projects
-          url: /projects/
+        - identifier: interests
+          name: Interests
+          url: /interests/
           weight: 5
     params:
       editPost:
@@ -59,9 +59,9 @@ languages:
           name: Research
           url: /research/
           weight: 4
-        - identifier: projects
-          name: Projects
-          url: /projects/
+        - identifier: interests
+          name: Interests
+          url: /interests/
           weight: 5
     params:
       editPost:
@@ -80,7 +80,7 @@ minify:
   minifyOutput: true
 
 # Build-time card index for the category filter on section lists. A section
-# opts in by listing it in its _index.md `outputs` (see content/research/ and content/projects/).
+# opts in by listing it in its _index.md `outputs` (see content/research/ and content/interests/).
 # Rendered by layouts/list.filterindex.json; read by assets/js/category-filter.js.
 outputFormats:
   FilterIndex:
@@ -176,7 +176,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/lessons-in-cast:
+      interests/lessons-in-cast:
         image: "cover.png"
         hiddenInSingle: true
         hiddenInList: false
@@ -186,7 +186,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/mayoiga:
+      interests/mayoiga:
         image: "cover.png"
         hiddenInSingle: true
         hiddenInList: false
@@ -196,7 +196,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/integrated-ide:
+      interests/integrated-ide:
         image: "cover.png"
         hiddenInSingle: true
         hiddenInList: false
@@ -206,7 +206,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/workstation-probe:
+      interests/workstation-probe:
         image: "cover.png"
         hiddenInSingle: true
         hiddenInList: false
@@ -246,7 +246,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/summerfall-courtyard:
+      interests/summerfall-courtyard:
         image: "cover.jpg"
         hiddenInSingle: true
         hiddenInList: false
@@ -256,7 +256,7 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
-      projects/dratamer-dragirl:
+      interests/dratamer-dragirl:
         image: "cover.jpg"
         hiddenInSingle: true
         hiddenInList: false

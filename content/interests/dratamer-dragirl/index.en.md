@@ -1,6 +1,7 @@
 ---
 title: "My Multi-Agent AI Workflow"
 date: 2026-12-04
+aliases: ["/projects/dratamer-dragirl/"]
 draft: false
 description: "A multi-agent workflow in which Claude assigns and accepts the work and Codex carries it out, and the two skills behind it, DraTamer and DraGirl."
 summary: "A multi-agent workflow in which Claude assigns and accepts the work and Codex carries it out, and the two skills behind it, DraTamer and DraGirl."

@@ -1,4 +1,4 @@
-/* Main menu (Research, Projects): each entry is a bordered button with an
+/* Main menu (Research, Interests): each entry is a bordered button with an
    icon (partials/menu_icon.html), so it reads as something to click. The
    current section's button has a dark border and bold text, also on that
    section's articles (partials/header.html). */
