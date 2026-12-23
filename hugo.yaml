@@ -176,6 +176,16 @@ params:
         width: "240px"
         aspectRatio: "16 / 9"
         singleAspectRatio: "28 / 9"
+      research/dexstation:
+        image: "cover.jpg"
+        hiddenInSingle: true
+        hiddenInList: false
+        listLayout: "side"
+        singleLayout: "strip"
+        position: "right"
+        width: "240px"
+        aspectRatio: "16 / 9"
+        singleAspectRatio: "28 / 9"
       research/gamepad-fixture:
         image: "cover.jpg"
         hiddenInSingle: true
