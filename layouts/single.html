@@ -92,4 +92,10 @@
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{- end }}
 
+{{- /* Linked figures open their full-size image in an overlay. */}}
+{{- if strings.Contains .Content "<figure" }}
+{{- $lightbox := resources.Get "js/lightbox.js" | minify | fingerprint }}
+<script src="{{ $lightbox.RelPermalink }}" integrity="{{ $lightbox.Data.Integrity }}" defer></script>
+{{- end }}
+
 {{- end }}{{/* end main */}}
