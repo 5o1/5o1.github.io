@@ -31,7 +31,7 @@ w_i &= \operatorname{round}\bigl(\operatorname{clip}(s_i,\ 1,\ 8)\bigr)
 \end{aligned}
 $$
 
-where \(\mu_r = N/G_r\) is the mean group size under rule \(r\). Its ratio to the size of the file's group is an inverse-frequency weight, which exceeds 1 for groups smaller than average. The coefficient \(m\) interpolates between no adjustment (\(m=0\)) and full inverse-frequency adjustment (\(m=1\)); I used \(m=0.7\). The weights from the three rules are multiplied, so a sample that belongs to a minority along several dimensions at once receives a higher weight. The product is then clipped to the range 1 to 8 and rounded, and each file appears \(w_i\) times in the training list. The lower bound of 1 keeps every file of a large group at least once, so the adjustment only oversamples minority groups; the upper bound of 8 limits how often the rarest samples are repeated.
+where \(\mu_r = N/G_r\) is the mean group size under rule \(r\). Its ratio to the size of the file's group is an inverse-frequency weight, which exceeds 1 for groups smaller than average. The coefficient \(m\) interpolates between no adjustment (\(m=0\)) and full inverse-frequency adjustment (\(m=1\)); I used \(m=0.8\). The weights from the three rules are multiplied, so a sample that belongs to a minority along several dimensions at once receives a higher weight. The product is then clipped to the range 1 to 8 and rounded, and each file appears \(w_i\) times in the training list. The lower bound of 1 keeps every file of a large group at least once, so the adjustment only oversamples minority groups; the upper bound of 8 limits how often the rarest samples are repeated.
 
 This result made me look at Moero again. Resampling and sample-wise routed MoE both first divide the samples into groups and then allocate training resources to each group. Resampling, built on a similar idea, gave a positive result, while MoE did not. At the time I had not studied MoE in depth and could not work out why, and this question is what led me to continue this line of work after the challenge. Looking back, the two differ in what they allocate. The table below compares them.
 
@@ -77,9 +77,9 @@ where \(u_j\) is the number of times expert \(j\) is selected in the current bat
 
 The gradient of the loss can only change the routing probabilities step by step. To correct a bias in the selections more directly, the router adds a balance prior \(\pi_j = -\beta \log f_j\) to each expert's score before the softmax and the top-k, so that rarely used experts get a direct bonus; \(\beta\) controls the strength of the prior.
 
-### Tail-sparsity loss
+### Sparsity loss
 
-The load-balancing loss asks for an even load overall, while the routing of each individual sample should be decisive. My early router minimized the routing entropy of each sample:
+The load-balancing loss asks for an even load overall, while the routing of each individual sample should be decisive, which calls for a sparsity loss. MoRE uses entropy and minimizes the routing entropy of each sample:
 
 $$
 \mathcal{L}_{\text{ent}} = -\frac{1}{B} \sum_{i=1}^{B} \sum_{j=1}^{E} p_{i,j} \log p_{i,j}
@@ -87,7 +87,7 @@ $$
 
 where \(B\) is the size of the pseudo-batch. It pushes the probability of each sample onto a single expert, and when \(K>1\) this suppresses cooperation among the selected experts.
 
-MoRE uses the tail-sparsity loss instead, the total probability that falls on the experts that are not selected:
+To avoid this, my later unpublished work, including Confork described below, uses a tail-sparsity loss, the total probability that falls on the experts that are not selected:
 
 $$
 \mathcal{L}_{\text{tail}} = \frac{1}{B} \sum_{i=1}^{B} \Bigl(1 - \sum_{k \in \mathrm{TopK}(p_i)} p_{i,k}\Bigr)
@@ -112,10 +112,10 @@ During training, I add Gaussian noise scaled by a temperature \(\tau\) to the sc
 The three losses are added with weights:
 
 $$
-\mathcal{L}_{\text{router}} = \lambda_{\text{bal}} \mathcal{L}_{\text{bal}} + \lambda_{\text{tail}} \mathcal{L}_{\text{tail}} + \lambda_{z} \mathcal{L}_{z}
+\mathcal{L}_{\text{router}} = \lambda_{\text{bal}} \mathcal{L}_{\text{bal}} + \lambda_{\text{sp}} \mathcal{L}_{\text{sp}} + \lambda_{z} \mathcal{L}_{z}
 $$
 
-\(\lambda_{\text{bal}}\) decays from 0.1 to 0.001, and \(\lambda_{\text{tail}}\) and \(\lambda_z\) are fixed at 0.005 and 0.001. The method is sensitive to \(\lambda_{\text{bal}}\). With an initial value below 0.1, routing always collapses to a single expert. Annealing only lowers the weight further, so with too low an initial value, collapse becomes more likely the longer training runs. With too high an initial value, training slows down and the reconstruction falls below that of a dense network.
+where \(\mathcal{L}_{\text{sp}}\) is the sparsity loss, which is \(\mathcal{L}_{\text{ent}}\) in MoRE. In MoRE, \(\lambda_{\text{bal}}\) decays from 0.1 to 0.001, and \(\lambda_{\text{sp}}\) and \(\lambda_z\) are fixed at 0.005 and 0.001. The method is sensitive to \(\lambda_{\text{bal}}\). With an initial value below 0.1, routing always collapses to a single expert. Annealing only lowers the weight further, so with too low an initial value, collapse becomes more likely the longer training runs. With too high an initial value, training slows down and the reconstruction falls below that of a dense network.
 
 The router input is detached from the computation graph, so the routing losses do not propagate into the backbone: in MoRE I found that letting the backbone accommodate the routing badly hurts its reconstruction performance. All these losses arise deep inside the network, and I wrote [TorchExtraContext]({{< relref "/research/torchextractx" >}}) to carry them out.
 
